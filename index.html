@@ -104,6 +104,36 @@ details summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--acce
 .tglgrid button.aktif{outline:3px solid var(--warm);outline-offset:1px}
 .tglgrid button:disabled{opacity:.4;cursor:default}
 .lkhform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}.lkhform>*{min-width:0}.lkhform input,.lkhform select{width:100%;min-width:0}
+/* Animasi bertema fisioterapi: denyut, napas, gerak sendi */
+@media (prefers-reduced-motion:no-preference){
+ .pulse path{stroke-dasharray:60 190;animation:denyut 2.8s linear infinite}
+ @keyframes denyut{from{stroke-dashoffset:250}to{stroke-dashoffset:0}}
+ .brand svg{transform-origin:50% 60%;animation:gerak 4s ease-in-out infinite}
+ @keyframes gerak{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-7deg) translateY(-1.5px)}65%{transform:rotate(5deg) translateY(0)}}
+ .view:not([hidden]){animation:masukH .45s cubic-bezier(.2,.7,.2,1) both}
+ .view:not([hidden])>*{animation:naik .5s cubic-bezier(.2,.7,.2,1) both}
+ .view:not([hidden])>*:nth-child(2){animation-delay:.06s}.view:not([hidden])>*:nth-child(3){animation-delay:.12s}
+ .view:not([hidden])>*:nth-child(4){animation-delay:.18s}.view:not([hidden])>*:nth-child(n+5){animation-delay:.24s}
+ @keyframes masukH{from{opacity:0}to{opacity:1}}
+ @keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .kpi{animation:napas 5s ease-in-out infinite}.kpi:nth-child(2){animation-delay:.6s}.kpi:nth-child(3){animation-delay:1.2s}.kpi:nth-child(4){animation-delay:1.8s}
+ @keyframes napas{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+ .bar i{transform-origin:left;animation:isi .9s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes isi{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ nav a{transition:background .2s,transform .2s}nav a:hover{transform:translateX(3px)}
+ nav a svg{transition:transform .25s}nav a:hover svg{transform:scale(1.15) rotate(-6deg)}
+ nav a[aria-current],nav a.aktif{position:relative}
+ button{transition:transform .15s,box-shadow .2s,background .2s}button:not(:disabled):hover{transform:translateY(-1px)}button:not(:disabled):active{transform:scale(.96)}
+ button.primary:not(:disabled):hover{box-shadow:0 6px 16px -6px var(--accent)}
+ .cek.on-hadir,.cek.on-tidak{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+ @keyframes pop{0%{transform:scale(.88)}100%{transform:scale(1)}}
+ .tglgrid button:not(:disabled):hover,.hr:hover{transform:translateY(-2px);transition:transform .15s}
+ .hr.hariini{animation:denyutHari 2.4s ease-in-out infinite}
+ @keyframes denyutHari{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+ tbody tr{animation:masukH .35s both}
+ .napas-bg{animation:cincin 6s ease-in-out infinite}
+ @keyframes cincin{0%,100%{transform:scale(.85);opacity:.35}50%{transform:scale(1.15);opacity:.7}}
+}
 .sum{font-variant-numeric:tabular-nums;font-weight:600}
 #tkali{font-size:.8rem;font-weight:600;color:var(--mute)}
 .shell{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
@@ -163,11 +193,18 @@ td button{padding:4px 8px;font-size:.8rem}
 <style>
 .masuk{min-height:100vh;display:grid;place-items:center;padding:16px}
 .masuk form{display:grid;gap:12px;width:100%;max-width:360px}.masuk input{width:100%}
+.logo{position:relative;width:72px;height:72px;margin:0 auto;display:grid;place-items:center;color:var(--accent)}
+.logo .napas-bg{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.logo svg{position:relative;width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.masuk h1{text-align:center;margin:0}.masuk .note{text-align:center;margin:0}
+@media (prefers-reduced-motion:no-preference){.logo svg{transform-origin:50% 60%;animation:gerak 4s ease-in-out infinite}.masuk form{animation:naik .6s cubic-bezier(.2,.7,.2,1) both}}
 </style>
 </head>
 <body>
 <div id="masuk" class="masuk">
  <form id="fm" class="card">
+  <div class="logo"><span class="napas-bg" aria-hidden="true"></span><svg class="brandb" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 10l5-2 4 2 2 3 4 1M13 10l-3 5 4 3v4M10 15l-3 3-4 1"/></svg></div>
+  <svg class="pulse" viewBox="0 0 170 20" aria-hidden="true" style="width:100%;height:20px;color:var(--warm)"><path d="M0 12h58l8-9 10 15 8-12 6 6h80"/></svg>
   <h1>Jadwal Fisioterapi</h1>
   <p class="note">Masuk dengan akun petugas.</p>
   <label>Email<input type="email" id="mEmail" autocomplete="username" required></label>
