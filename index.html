@@ -207,7 +207,7 @@ td button{padding:4px 8px;font-size:.8rem}
   <svg class="pulse" viewBox="0 0 170 20" aria-hidden="true" style="width:100%;height:20px;color:var(--warm)"><path d="M0 12h58l8-9 10 15 8-12 6 6h80"/></svg>
   <h1>Jadwal Fisioterapi</h1>
   <p class="note">Masuk dengan akun petugas.</p>
-  <label>Email<input type="email" id="mEmail" autocomplete="username" required></label>
+  <label>Nama pengguna<input type="text" id="mEmail" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="fisio" required></label>
   <label>Kata sandi<input type="password" id="mSandi" autocomplete="current-password" required></label>
   <button class="primary" id="mTombol">Masuk</button>
   <div id="mPesan" class="note" role="alert"></div>
@@ -1040,7 +1040,7 @@ async function buka_aplikasi(){
  sb=window.supabase.createClient(k.SUPABASE_URL,k.SUPABASE_ANON_KEY);
  $("fm").onsubmit=async e=>{
   e.preventDefault();$("mTombol").disabled=true;pesanMasuk("Memeriksa…");
-  const {error}=await sb.auth.signInWithPassword({email:$("mEmail").value.trim(),password:$("mSandi").value});
+  const {error}=await sb.auth.signInWithPassword({email:(u=>u.includes("@")?u:u+"@fisio.id")($("mEmail").value.trim().toLowerCase()),password:$("mSandi").value});
   if(error)pesanMasuk(/invalid login/i.test(error.message)?"Email atau kata sandi salah, atau akun belum dibuat di Authentication > Users.":/not confirmed/i.test(error.message)?"Email belum dikonfirmasi di Supabase.":"Gagal masuk: "+error.message);else{$("mSandi").value="";pesanMasuk("");await buka_aplikasi()}
   $("mTombol").disabled=false;
  };
